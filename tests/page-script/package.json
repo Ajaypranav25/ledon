@@ -1,0 +1,12 @@
+{
+  "name": "ledon-page-script-tests",
+  "private": true,
+  "type": "module",
+  "description": "Runs android/app/src/main/assets/ledon-agent.js in real headless Chrome with phone emulation, through the same wrapper the app uses.",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 page-script.test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

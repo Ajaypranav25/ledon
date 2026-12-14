@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledon fixture</title>
+<style>
+  body { font: 16px/1.4 sans-serif; margin: 8px; }
+  .pointer { cursor: pointer; padding: 6px; border: 1px solid #888; display: inline-block; }
+  #scroller { height: 120px; overflow-y: auto; border: 1px solid #ccc; }
+  #scroller div { height: 40px; }
+  #overlay { position: fixed; left: 0; top: 0; width: 100%; height: 60px; background: rgba(0,0,0,.6); color: #fff; z-index: 10; display: none; }
+  .sr-hidden { visibility: hidden; }
+  #far { margin-top: 2400px; }
+</style>
+</head>
+<body>
+<h1>Fixture <a href="#top">home</a></h1>
+<p>Paris is the capital of <a href="/wiki/France">France</a> and <a href="https://example.org/x?y=1">elsewhere</a>.</p>
+<p>Line one<br>Line two</p>
+<ul>
+  <li>First item</li>
+  <li>Second item
+    <ul><li>Nested item</li></ul>
+  </li>
+</ul>
+<table><tr><th>Name</th><th>Qty</th></tr><tr><td>Apples</td><td>3</td></tr></table>
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Company logo" width="40" height="40">
+
+<form id="login" onsubmit="event.preventDefault(); window.submitted = (window.submitted || 0) + 1;">
+  <label for="email">Email</label> <input id="email" type="email" required>
+  <label>Password <input id="pw" type="password" value="hunter2"></label>
+  <label><input id="remember" type="checkbox" checked> Remember me</label>
+  <input type="radio" name="plan" id="basic" aria-label="Basic plan">
+  <label>Country
+    <select id="country">
+      <option value="">Choose…</option>
+      <option value="in">India</option>
+      <option value="fr">France</option>
+      <option value="us" disabled>United States</option>
+    </select>
+  </label>
+  <textarea id="msg" placeholder="Message"></textarea>
+  <input type="hidden" name="csrf" value="x">
+  <button type="submit">Sign in</button>
+</form>
+
+<input id="controlled" placeholder="Controlled">
+<div id="editor" contenteditable="true" aria-label="Notes"></div>
+<div id="pointer-only" class="pointer">Settings</div>
+<div id="container" class="pointer"><a href="/inner">Inner link</a></div>
+<div tabindex="0" id="tabbable">Focusable tile</div>
+<button id="counter" onclick="this.dataset.n = (+this.dataset.n || 0) + 1">Count</button>
+<button id="ask" onclick="window.answer = confirm('Delete item?')">Ask</button>
+<a id="next" href="/page2.html">Next page</a>
+<details><summary>More</summary><p>Secret details text</p></details>
+
+<p style="display:none">Hidden by display</p>
+<p aria-hidden="true">Hidden by aria</p>
+<p class="sr-hidden">Hidden by visibility</p>
+<p hidden>Hidden attribute</p>
+
+<custom-card id="card"></custom-card>
+<iframe id="same" srcdoc="<button id='fb'>Frame button</button><p>Frame text</p>" width="200" height="80"></iframe>
+<iframe id="cross" src="http://other.test/frame.html" width="200" height="80"></iframe>
+
+<div id="scroller"><div>r1</div><div>r2</div><div>r3</div><div>r4</div><div>r5</div><div>r6</div><div>r7</div></div>
+<div id="overlay">Overlay banner</div>
+<button id="far">Far button</button>
+<p>Loaded marker</p>
+
+<script>
+  customElements.define('custom-card', class extends HTMLElement {
+    constructor() {
+      super();
+      const root = this.attachShadow({ mode: 'open' });
+      root.innerHTML = '<p>Shadow text</p><button id="sb">Shadow button</button>';
+      root.getElementById('sb').addEventListener('click', () => { window.shadowClicked = true; });
+    }
+  });
+  // Mimic React's value tracker: an own "value" property on the instance that
+  // records writes; React only notices changes made through the prototype setter.
+  (function () {
+    const el = document.getElementById('controlled');
+    const proto = Object.getPrototypeOf(el);
+    const desc = Object.getOwnPropertyDescriptor(proto, 'value');
+    let tracked = el.value;
+    Object.defineProperty(el, 'value', {
+      configurable: true,
+      get() { return desc.get.call(this); },
+      set(v) { tracked = String(v); desc.set.call(this, v); }
+    });
+    window.reactSaw = [];
+    el.addEventListener('input', () => {
+      const actual = desc.get.call(el);
+      if (actual !== tracked) { tracked = actual; window.reactSaw.push(actual); }
+    });
+  })();
+  document.getElementById('pointer-only').addEventListener('click', () => { window.settingsClicked = true; });
+</script>
+</body>
+</html>
