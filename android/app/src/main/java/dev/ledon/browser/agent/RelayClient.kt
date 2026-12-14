@@ -117,7 +117,10 @@ class RelayClient(
         executor.cancelGeneration(generation)
         generation++
         socket = null
-        old.cancel()
+        // A close frame tells the relay this is a deliberate reconnect (1000), not a dropped phone
+        // (1006). The bumped generation already mutes the old socket's callbacks, and OkHttp cancels
+        // it on its own if the relay never answers the close.
+        old.close(ClosePolicy.NORMAL, "reconnecting")
     }
 
     private fun onOpen(gen: Int, webSocket: WebSocket) {
