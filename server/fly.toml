@@ -1,0 +1,39 @@
+# Example Fly.io config for ledon-relay. Change `app` and PUBLIC_URL, then:
+#   fly launch --no-deploy --copy-config      (once; keep this file)
+#   fly secrets set LEDON_DEVICE_TOKEN=... LEDON_SIGNING_KEY=... LEDON_PASSWORD=...
+#   fly deploy --ha=false                      (exactly ONE machine: the phone's socket lives in memory)
+app = "ledon-relay-change-me"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8787"
+  PUBLIC_URL = "https://ledon-relay-change-me.fly.dev"
+  TRUST_PROXY = "1"
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  # The phone holds a long-lived WebSocket and Claude must reach the same process,
+  # so the machine must never be stopped or multiplied.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "connections"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/healthz"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"

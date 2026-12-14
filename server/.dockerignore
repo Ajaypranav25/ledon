@@ -1,0 +1,16 @@
+node_modules
+dist
+coverage
+test
+scripts
+*.log
+.env
+.env.*
+!.env.example
+Dockerfile
+.dockerignore
+fly.toml
+README.md
+.git
+.vscode
+.idea
