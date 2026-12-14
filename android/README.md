@@ -47,7 +47,9 @@ Either:
   host and port (and the relay it would replace) and asks before it saves anything; the Pair
   button works after a moment and ignores taps through overlays. Pairing switches agent mode
   off, so you turn it on again knowingly. Links on web pages inside Ledon never reach pairing.
-  Release builds accept only `https://` relays in pairing links. Only pair with a relay you run yourself.
+  Pairing links accept only `https://` relays (debug builds also accept `http://localhost`); a
+  plain-http relay elsewhere, for testing with a debug build, goes in Settings. Only pair with a relay
+  you run yourself.
 
 **Settings → Test connection** checks the URL and the token. It never takes over the relay
 connection of a phone that is already connected. Plain `http://` relay URLs are accepted only for
