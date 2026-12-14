@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Ledon</string>
+
+    <!-- Browser -->
+    <string name="address_hint">Search or type URL</string>
+    <string name="tabs_button">Open tabs: %1$d</string>
+    <string name="more_options">More options</string>
+    <string name="back">Back</string>
+    <string name="forward">Forward</string>
+    <string name="reload">Reload</string>
+    <string name="stop">Stop</string>
+    <string name="new_tab">New tab</string>
+    <string name="tabs">Tabs</string>
+    <string name="history">History</string>
+    <string name="desktop_site">Desktop site</string>
+    <string name="share">Share</string>
+    <string name="share_link">Share link</string>
+    <string name="agent_mode">Agent mode</string>
+    <string name="settings">Settings</string>
+    <string name="close_tab">Close tab</string>
+    <string name="untitled">(untitled)</string>
+    <string name="start_page_title">New tab</string>
+    <string name="ssl_blocked">Blocked %1$s: its security certificate is not valid.</string>
+    <string name="no_app_for_link">No app can open this link.</string>
+    <string name="no_file_picker">No app can pick files.</string>
+    <string name="download_started">Downloading %1$s</string>
+    <string name="download_failed">Could not download this file.</string>
+    <string name="download_unsupported">This kind of download (%1$s) is not supported.</string>
+    <string name="download_blocked_agent">Blocked a download during an agent action: %1$s. Tap the link yourself to save it.</string>
+    <string name="renderer_restarted">The page stopped responding and was reloaded.</string>
+    <string name="scheme_blocked">Ledon does not open %1$s: addresses.</string>
+    <string name="tab_count_many" translatable="false">∞</string>
+
+    <!-- JavaScript dialogs -->
+    <string name="js_dialog_title">%1$s says</string>
+    <string name="js_dialog_title_generic">This page says</string>
+    <string name="leave_page_title">Leave this page?</string>
+    <string name="leave_page_message">Changes you made may not be saved.</string>
+    <string name="leave">Leave</string>
+    <string name="stay">Stay</string>
+
+    <!-- Agent mode -->
+    <string name="agent_off_switch">Agent mode switch</string>
+    <string name="conn_off">Agent mode is off</string>
+    <string name="conn_not_configured">Agent mode · set the relay URL and device token in Settings</string>
+    <string name="conn_invalid">Agent mode · %1$s</string>
+    <string name="conn_connecting">Agent mode · connecting to %1$s…</string>
+    <string name="conn_connected">Agent mode · connected to %1$s</string>
+    <string name="conn_waiting">Reconnecting in %1$d s</string>
+    <string name="conn_waiting_reason">Reconnecting in %1$d s · %2$s</string>
+    <string name="conn_auth_failed">Device token rejected — check Settings</string>
+    <string name="conn_replaced">Another device took over this relay · not reconnecting</string>
+    <string name="reconnect">Reconnect</string>
+    <string name="agent_needs_setup">Set the relay URL and device token first.</string>
+    <string name="agent_start_blocked">Android blocked agent mode from starting in the background. Open Ledon and turn it on again.</string>
+    <string name="notif_channel_name">Agent mode</string>
+    <string name="notif_channel_description">Shown while Claude can control Ledon.</string>
+    <string name="notif_title">Claude can control Ledon</string>
+    <string name="notif_turn_off">Turn off</string>
+    <string name="battery_prompt_title">Keep agent mode running</string>
+    <string name="battery_prompt_message">Android may pause Ledon in the background, which disconnects Claude. Allow Ledon to ignore battery optimizations so agent mode stays reachable.</string>
+    <string name="allow">Allow</string>
+    <string name="not_now">Not now</string>
+
+    <!-- Pairing -->
+    <string name="pair_title">Pair with relay?</string>
+    <string name="pair_message">Claude will be able to control Ledon through %1$s while agent mode is on.\n\nOnly pair with a relay you set up yourself. Agent mode turns off after pairing.</string>
+    <string name="pair_message_replace">Claude will be able to control Ledon through %1$s while agent mode is on. This replaces your current relay, %2$s.\n\nOnly pair with a relay you set up yourself. Agent mode turns off after pairing.</string>
+    <string name="pair">Pair</string>
+    <string name="paired">Paired with %1$s. Turn on agent mode from the menu.</string>
+    <string name="pair_invalid">This pairing link is invalid: %1$s</string>
+
+    <!-- History -->
+    <string name="history_search_hint">Search history</string>
+    <string name="history_empty">No history yet</string>
+    <string name="history_row_detail">%1$s · %2$s</string>
+    <string name="clear_all">Clear all</string>
+    <string name="clear_history_confirm">Clear all browsing history?</string>
+    <string name="delete">Delete</string>
+    <string name="clear">Clear</string>
+
+    <!-- Settings -->
+    <string name="pref_cat_agent">Agent</string>
+    <string name="pref_relay_url">Relay URL</string>
+    <string name="pref_relay_url_hint">https://relay.example.com</string>
+    <string name="pref_device_token">Device token</string>
+    <string name="pref_token_set">Set</string>
+    <string name="not_set">Not set</string>
+    <string name="pref_test_connection">Test connection</string>
+    <string name="pref_test_connection_summary">Connect to the relay with this token</string>
+    <string name="pref_testing">Testing…</string>
+    <string name="pref_allow_js">Allow run_javascript</string>
+    <string name="pref_allow_js_summary">Let Claude run its own JavaScript in pages. It can then read anything the page can, including cookies and stored data of sites you are signed in to.</string>
+    <string name="pref_keep_screen_on">Keep screen on</string>
+    <string name="pref_keep_screen_on_summary">While agent mode is on and Ledon is visible</string>
+    <string name="pref_resume_after_reboot">Resume after reboot</string>
+    <string name="pref_resume_after_reboot_summary">Turn agent mode back on when the phone restarts</string>
+    <string name="pref_cat_background">Background reliability</string>
+    <string name="pref_notifications">Notifications</string>
+    <string name="pref_notifications_on">Allowed</string>
+    <string name="pref_notifications_off">Off: tap to allow (the agent notification keeps Ledon alive)</string>
+    <string name="pref_battery">Battery optimization</string>
+    <string name="pref_battery_ignored">Not optimized: Ledon can stay connected</string>
+    <string name="pref_battery_optimized">Optimized: tap to let Ledon run in the background</string>
+    <string name="pref_autostart">Autostart (MIUI / HyperOS)</string>
+    <string name="pref_autostart_summary">Open the Autostart screen and switch Ledon on</string>
+    <string name="pref_hyperos_checklist">HyperOS checklist</string>
+    <string name="pref_hyperos_checklist_summary">1. Autostart: on.\n2. Battery saver: No restrictions (App info → Battery saver).\n3. Lock Ledon in Recents (long-press its card → lock).\n4. Keep the agent notification enabled.</string>
+    <string name="pref_oem_tips">Other phones</string>
+    <string name="pref_oem_tips_summary">Some makers stop background apps even when battery optimization is off. Look for Autostart, App launch or Background activity in Settings, and allow Ledon there.</string>
+    <string name="pref_cat_browser">Browser</string>
+    <string name="pref_search_engine">Search engine</string>
+    <string name="pref_clear_cookies">Clear cookies and site data</string>
+    <string name="pref_clear_cache">Clear cache</string>
+    <string name="pref_clear_history">Clear history</string>
+    <string name="pref_cleared">Cleared</string>
+    <string name="pref_about">Version</string>
+    <string name="confirm_clear_cookies">Sign out of all sites and delete their stored data?</string>
+    <string name="confirm_clear_cache">Delete cached files?</string>
+    <string name="invalid_relay_url">Invalid relay URL: %1$s</string>
+    <string name="test_ok">Connected to %1$s (%2$s).</string>
+    <string name="test_auth_failed">The relay rejected the device token (HTTP 401).</string>
+    <string name="test_failed">Could not connect: %1$s</string>
+    <string name="test_timeout">No answer from the relay within 10 s.</string>
+    <string name="test_protocol">The relay speaks protocol %1$d; this version of Ledon speaks %2$d. Update the app or the relay.</string>
+    <string name="test_agent_on">Agent mode is on: %1$s. Reconnecting now.</string>
+    <string name="test_missing">Set the relay URL and device token first.</string>
+</resources>

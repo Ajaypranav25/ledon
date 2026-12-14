@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="search_engine_labels">
+        <item>DuckDuckGo</item>
+        <item>Google</item>
+        <item>Bing</item>
+        <item>Brave Search</item>
+    </string-array>
+    <string-array name="search_engine_values" translatable="false">
+        <item>duckduckgo</item>
+        <item>google</item>
+        <item>bing</item>
+        <item>brave</item>
+    </string-array>
+</resources>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/pref_cat_agent">
+        <SwitchPreferenceCompat
+            app:iconSpaceReserved="false"
+            app:key="agent_mode_switch"
+            app:persistent="false"
+            app:title="@string/agent_mode" />
+        <EditTextPreference
+            app:dialogMessage="@string/pref_relay_url_hint"
+            app:iconSpaceReserved="false"
+            app:key="relay_url"
+            app:title="@string/pref_relay_url" />
+        <EditTextPreference
+            app:iconSpaceReserved="false"
+            app:key="device_token"
+            app:title="@string/pref_device_token" />
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="test_connection"
+            app:summary="@string/pref_test_connection_summary"
+            app:title="@string/pref_test_connection" />
+        <SwitchPreferenceCompat
+            app:defaultValue="false"
+            app:iconSpaceReserved="false"
+            app:key="allow_js"
+            app:summary="@string/pref_allow_js_summary"
+            app:title="@string/pref_allow_js" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="keep_screen_on"
+            app:summary="@string/pref_keep_screen_on_summary"
+            app:title="@string/pref_keep_screen_on" />
+        <SwitchPreferenceCompat
+            app:defaultValue="true"
+            app:iconSpaceReserved="false"
+            app:key="resume_after_reboot"
+            app:summary="@string/pref_resume_after_reboot_summary"
+            app:title="@string/pref_resume_after_reboot" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/pref_cat_background">
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="notifications"
+            app:title="@string/pref_notifications" />
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="battery"
+            app:title="@string/pref_battery" />
+        <Preference
+            app:iconSpaceReserved="false"
+            app:isPreferenceVisible="false"
+            app:key="autostart"
+            app:summary="@string/pref_autostart_summary"
+            app:title="@string/pref_autostart" />
+        <Preference
+            app:iconSpaceReserved="false"
+            app:isPreferenceVisible="false"
+            app:key="hyperos_checklist"
+            app:selectable="false"
+            app:summary="@string/pref_hyperos_checklist_summary"
+            app:title="@string/pref_hyperos_checklist" />
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="oem_tips"
+            app:selectable="false"
+            app:summary="@string/pref_oem_tips_summary"
+            app:title="@string/pref_oem_tips" />
+    </PreferenceCategory>
+
+    <PreferenceCategory
+        app:iconSpaceReserved="false"
+        app:title="@string/pref_cat_browser">
+        <ListPreference
+            app:defaultValue="duckduckgo"
+            app:entries="@array/search_engine_labels"
+            app:entryValues="@array/search_engine_values"
+            app:iconSpaceReserved="false"
+            app:key="search_engine"
+            app:title="@string/pref_search_engine"
+            app:useSimpleSummaryProvider="true" />
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="clear_cookies"
+            app:title="@string/pref_clear_cookies" />
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="clear_cache"
+            app:title="@string/pref_clear_cache" />
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="clear_history"
+            app:title="@string/pref_clear_history" />
+        <Preference
+            app:iconSpaceReserved="false"
+            app:key="version"
+            app:selectable="false"
+            app:title="@string/pref_about" />
+    </PreferenceCategory>
+</PreferenceScreen>

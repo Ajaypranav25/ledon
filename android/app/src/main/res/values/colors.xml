@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#FF0F4C5C</color>
+    <color name="ledon_accent">#FFFFB020</color>
+    <color name="status_ok">#FF2E9E5B</color>
+    <color name="status_pending">#FFE0A100</color>
+    <color name="status_error">#FFD93A3A</color>
+    <color name="status_idle">#FF8A8A8A</color>
+</resources>

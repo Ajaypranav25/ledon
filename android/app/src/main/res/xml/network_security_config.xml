@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- People browse plain-http sites, so cleartext is allowed for pages. The relay connection
+     itself only uses wss:// (ws:// only to localhost, or to any host in debug builds), see RelayUrl. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
