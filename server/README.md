@@ -122,7 +122,13 @@ Caddy gets the certificate, proxies WebSockets and flushes event streams without
 ### From your own computer: Tailscale Funnel or Cloudflare Tunnel
 
 - **Tailscale Funnel**: `tailscale funnel --bg 8787` publishes `https://<machine>.<tailnet>.ts.net`; use that as
-  `PUBLIC_URL`.
+  `PUBLIC_URL`, and set `HOST=127.0.0.1` so only Tailscale on the same machine reaches the relay's plain-HTTP
+  port. Funnel puts the visitor's address in `X-Forwarded-For`, so the default `TRUST_PROXY=1` keeps rate limits
+  per visitor. The tailnet needs HTTPS certificates and Funnel enabled; the command prints a link if they are not.
+  The machine name becomes public (it is in the URL and in certificate transparency logs), so rename the machine
+  in Tailscale first if you would rather not publish it. To keep the relay running, start
+  `node --env-file=relay.env dist/index.js` at logon: a scheduled task on Windows, a systemd user service on
+  Linux, a launchd agent on macOS.
 - **Cloudflare Tunnel**: create a *named* tunnel with a hostname on your domain
   (`cloudflared tunnel route dns …`, ingress `service: http://localhost:8787`) and use that hostname as `PUBLIC_URL`.
   Quick tunnels (`--url`, `*.trycloudflare.com`) get a new URL on every start, and Cloudflare documents that
