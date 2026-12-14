@@ -1,0 +1,26 @@
+# Node / relay
+node_modules/
+server/dist/
+server/coverage/
+*.log
+.env
+.env.*
+!.env.example
+
+# Android / Gradle
+.gradle/
+**/build/
+android/local.properties
+android/.kotlin/
+android/app/release/
+*.keystore
+*.jks
+captures/
+.cxx/
+
+# IDEs and OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

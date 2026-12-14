@@ -1,0 +1,11 @@
+* text=auto
+
+# Shell scripts must keep LF line endings, even in Windows checkouts.
+*.sh text eol=lf
+android/gradlew text eol=lf
+*.bat text eol=crlf
+
+*.jar binary
+*.png binary
+*.jpg binary
+*.webp binary
