@@ -1,0 +1,12 @@
+{
+  "name": "ledon-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Drives a running ledon-relay + phone (real device or emulator) the way Claude does: OAuth (DCR + PKCE + consent), then every MCP tool.",
+  "scripts": {
+    "e2e": "node run.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  }
+}
